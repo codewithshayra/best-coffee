@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee - Best Coffee</title>
+    <link rel="icon" type="image/png" href="images/coffee.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="images/coffee.png" alt="Best Coffee Logo" class="logo-img" />
+                Best <span style="color:#432818;"> Coffee</span>
+            </a>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html" class="active">Coffee</a></li>
+                <li><a href="accessories-with-cart.html">Accessories</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="special-offer">
+        <div class="container">
+            <h2 class="section-title">Our Coffee Selection</h2>
+            <p class="section-subtitle">Explore our range of premium coffee blends and single-origin beans.</p>
+            <input type="text" id="coffee-search" placeholder="Search coffee..." style="width: 100%; padding: 12px 20px; margin-bottom: 20px; border-radius: 25px; border: 1px solid #ccc; font-size: 1rem;" />
+            <div class="offer-container" id="coffee-list">
+                <div class="offer-card" data-name="Mocha">
+                    <img src="images/mocha.jpg" alt="Mocha" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Mocha</h3>
+                        <p>Rich and indulgent blend with chocolate notes.</p>
+                        <p class="price">$15.00</p>
+                        
+                    </div>
+                </div>
+                <div class="offer-card" data-name="Flat White">
+                    <img src="images/Flat-White.jpg" alt="Flat White" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Flat White</h3>
+                        <p>Perfect balance of espresso and microfoam milk.</p>
+                        <p class="price">$20.00</p>
+                        
+                    </div>
+                </div>
+                <div class="offer-card" data-name="Latte">
+                    <img src="images/latte.jpg" alt="Latte" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Latte</h3>
+                        <p>Creamy steamed milk with a light layer of froth.</p>
+                        <p class="price">$25.00</p>
+                        
+                    </div>
+                </div>
+                <div class="offer-card" data-name="Espresso">
+                    <img src="images/espresso.jpg" alt="Espresso" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Espresso</h3>
+                        <p>Strong and bold coffee shot.</p>
+                        <p class="price">$12.00</p>
+                        
+                    </div>
+                </div>
+                <div class="offer-card" data-name="Cappuccino">
+                    <img src="images/capuccino.jpg" alt="Cappuccino" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Cappuccino</h3>
+                        <p>Espresso with steamed milk foam.</p>
+                        <p class="price">$18.00</p>
+                        
+                    </div>
+                </div>
+                <div class="offer-card" data-name="Americano">
+                    <img src="images/americano.jpg" alt="Americano" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Americano</h3>
+                        <p>Espresso diluted with hot water.</p>
+                        <p class="price">$14.00</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Best Coffee. All Rights Reserved.</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

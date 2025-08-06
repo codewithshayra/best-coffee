@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessories - Best Coffee</title>
+    <link rel="icon" type="image/png" href="images/coffee.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        /* Shopping Cart Styles */
+        .cart-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #432818;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .add-to-cart-btn {
+            background: #432818;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #6f4e37;
+        }
+        
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .cart-modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .cart-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #432818;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #432818;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-summary {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #432818;
+        }
+        
+        .order-breakdown {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .cart-total {
+            font-size: 1.2em;
+            color: #432818;
+            text-align: right;
+            margin-top: 10px;
+        }
+        
+        .cart-modal-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .continue-shopping-btn, .checkout-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .continue-shopping-btn {
+            background: #ccc;
+            color: #333;
+        }
+        
+        .checkout-btn {
+            background: #432818;
+            color: white;
+        }
+        
+        .continue-shopping-btn:hover {
+            background: #bbb;
+        }
+        
+        .checkout-btn:hover {
+            background: #6f4e37;
+        }
+        
+        .empty-cart-message {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img src="images/coffee.png" alt="Best Coffee Logo" class="logo-img" />
+                Best <span style="color:#432818;"> Coffee</span>
+            </a>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coffee.html">Coffee</a></li>
+                <li><a href="accessories-with-cart.html" class="active">Accessories</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Floating Cart Icon -->
+    <div class="cart-icon" onclick="openCartModal()">
+        <span class="cart-count" id="cartCount">0</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 2C7.89543 2 7 2.89543 7 4C7 5.10457 7.89543 6 9 6H11V7H6C4.89543 7 4 7.89543 4 9V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V9C20 7.89543 19.1046 7 18 7H13V6H15C16.1046 6 17 5.10457 17 4C17 2.89543 16.1046 2 15 2H9Z" fill="white"/>
+        </svg>
+    </div>
+
+    <section class="special-offer">
+        <div class="container">
+            <h2 class="section-title">Coffee Accessories</h2>
+            <p class="section-subtitle">Explore our selection of coffee machines, grinders, and more.</p>
+            <div class="offer-container">
+                <div class="offer-card" data-id="1" data-name="Coffee Machine" data-price="150.00">
+                    <img src="images/product.jpg" alt="Coffee Machine" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Coffee Machine</h3>
+                        <p>High-quality espresso machine for home use.</p>
+                        <p class="price">$150.00</p>
+                        <button class="add-to-cart-btn" onclick="addToCart(1, 'Coffee Machine', 150.00)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="offer-card" data-id="2" data-name="Grinder" data-price="80.00">
+                    <img src="images/product2.jpg" alt="Grinder" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Grinder</h3>
+                        <p>Precision grinder for the perfect coffee grind.</p>
+                        <p class="price">$80.00</p>
+                        <button class="add-to-cart-btn" onclick="addToCart(2, 'Grinder', 80.00)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="offer-card" data-id="3" data-name="Coffee Cups" data-price="25.00">
+                    <img src="images/product3.jpg" alt="Coffee Cups" class="offer-card-img" />
+                    <div class="offer-card-content">
+                        <h3>Coffee Cups</h3>
+                        <p>Elegant cups to enjoy your coffee in style.</p>
+                        <p class="price">$25.00</p>
+                        <button class="add-to-cart-btn" onclick="addToCart(3, 'Coffee Cups', 25.00)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2>Your Shopping Cart</h2>
+                <span class="close" onclick="closeCartModal()">&times;</span>
+            </div>
+            <div class="cart-modal-body">
+                <div id="cartItems">
+                    <p class="empty-cart-message">Your cart is empty</p>
+                </div>
+                <div class="cart-summary">
+                    <div class="order-breakdown">
+                        <h3>Order Breakdown</h3>
+                        <div id="orderItems"></div>
+                        <div class="cart-total">
+                            <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-modal-footer">
+                <button class="continue-shopping-btn" onclick="closeCartModal()">Continue Shopping</button>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Best Coffee. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Shopping Cart JavaScript
+        let cart = [];
+        
+        // Load cart from localStorage on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            updateCartDisplay();
+        });
+        
+        function addToCart(id, name, price) {
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            // Save to localStorage
+            saveCart();
+            
+            // Update cart display
+            updateCartDisplay();
+            
+            // Show feedback
+            showAddToCartFeedback(name);
+        }
+        
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartDisplay();
+        }
+        
+        function updateQuantity(id, newQuantity) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                if (newQuantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    item.quantity = newQuantity;
+                    saveCart();
+                    updateCartDisplay();
+                }
+            }
+        }
+        
+        function saveCart() {
+            localStorage.setItem('coffeeCart', JSON.stringify(cart));
+        }
+        
+        function loadCart() {
+            const savedCart = localStorage.getItem('coffeeCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+        
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const orderItems = document.getElementById('orderItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items display
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart-message">Your cart is empty</p>';
+                orderItems.innerHTML = '';
+                cartTotal.textContent = '0.00';
+                return;
+            }
+            
+            // Display cart items
+            cartItems.innerHTML = '';
+            orderItems.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                // Cart items display
+                const cartItemDiv = document.createElement('div');
+                cartItemDiv.className = 'cart-item';
+                cartItemDiv.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <br>
+                        <small>$${item.price.toFixed(2)} each</small>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" style="background: #ccc; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" style="background: #ccc; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">+</button>
+                        <button onclick="removeFromCart(${item.id})" style="background: #ff4444; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItemDiv);
+                
+                // Order breakdown
+                const orderItemDiv = document.createElement('div');
+                orderItemDiv.style.display = 'flex';
+                orderItemDiv.style.justifyContent = 'space-between';
+                orderItemDiv.style.marginBottom = '5px';
+                orderItemDiv.innerHTML = `
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>$${itemTotal.toFixed(2)}</span>
+                `;
+                orderItems.appendChild(orderItemDiv);
+            });
+            
+            cartTotal.textContent = total.toFixed(2);
+        }
+        
+        function showAddToCartFeedback(productName) {
+            // Create feedback element
+            const feedback = document.createElement('div');
+            feedback.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #432818;
+                color: white;
+                padding: 20px 40px;
+                border-radius: 10px;
+                font-size: 18px;
+                z-index: 1001;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            `;
+            feedback.textContent = `${productName} added to cart!`;
+            
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => {
+                feedback.remove();
+            }, 2000);
+        }
+        
+        function openCartModal() {
+            document.getElementById('cartModal').style.display = 'block';
+        }
+        
+        function closeCartModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+        
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Proceeding to checkout with ${cart.length} item(s) for a total of $${total.toFixed(2)}`);
+            
+            // In a real application, this would redirect to a checkout page
+            // window.location.href = 'checkout.html';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCartModal();
+            }
+        }
+    </script>
+</body>
+</html>
